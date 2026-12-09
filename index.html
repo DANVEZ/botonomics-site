@@ -1627,6 +1627,282 @@ html[dir="rtl"] input[type="number"]{text-align:left}
 html[dir="rtl"] .param-range{direction:ltr}
 html[dir="rtl"] .scale{direction:ltr}
 html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
+
+/* ============================================================
+   KEENON BRAND LAYER · v3（2026-12-09）
+   目标：把「校准台式」外观换成擎朗品牌语言——
+        蓝渐变英雄读数、白色浮卡、柔和投影、圆角胶囊控件。
+   范围：只在 data-skin="keenon" 下生效；不改布局、不改计算、不改 DOM。
+   ============================================================ */
+
+:root[data-skin="keenon"]{
+  --k-blue:#11579D;
+  --k-navy:#0B3157;
+  --k-grad:linear-gradient(118deg,#0B3157 0%,#11579D 46%,#2E7DC9 100%);
+  --k-grad-soft:linear-gradient(135deg,#F4F8FD 0%,#EAF2FB 100%);
+  --k-card:#FFFFFF;
+  --k-card-line:#E7EEF7;
+  --k-field:#F7FAFD;
+  --k-field-line:#DFE8F3;
+  --k-shadow:0 10px 30px rgba(11,49,87,.07);
+  --k-shadow-lg:0 18px 46px rgba(11,49,87,.16);
+  --k-shadow-blue:0 14px 34px rgba(17,87,157,.26);
+  --r-card:22px;
+  --r:12px;
+}
+:root[data-skin="keenon"][data-theme="dark"]{
+  --k-grad:linear-gradient(118deg,#07192B 0%,#0F3A61 48%,#1A5C96 100%);
+  --k-grad-soft:linear-gradient(135deg,#0C1E30 0%,#102A42 100%);
+  --k-card:#0F2438;
+  --k-card-line:#223A52;
+  --k-field:#0C1E30;
+  --k-field-line:#27405A;
+  --k-shadow:0 10px 30px rgba(0,0,0,.38);
+  --k-shadow-lg:0 18px 46px rgba(0,0,0,.52);
+  --k-shadow-blue:0 14px 34px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-skin="keenon"]:not([data-theme="light"]){
+    --k-grad:linear-gradient(118deg,#07192B 0%,#0F3A61 48%,#1A5C96 100%);
+    --k-grad-soft:linear-gradient(135deg,#0C1E30 0%,#102A42 100%);
+    --k-card:#0F2438;
+    --k-card-line:#223A52;
+    --k-field:#0C1E30;
+    --k-field-line:#27405A;
+    --k-shadow:0 10px 30px rgba(0,0,0,.38);
+    --k-shadow-lg:0 18px 46px rgba(0,0,0,.52);
+    --k-shadow-blue:0 14px 34px rgba(0,0,0,.45);
+  }
+}
+
+/* ---------- 画布：白底 + 顶部极淡品牌雾 ---------- */
+:root[data-skin="keenon"] body{
+  background:
+    radial-gradient(1100px 420px at 78% -8%, rgba(46,125,201,.10), transparent 62%),
+    linear-gradient(180deg,#F7FAFD 0%,#FFFFFF 420px);
+  background-attachment:fixed,fixed;
+}
+
+/* ---------- 顶栏：磨砂白 + 渐细细线 ---------- */
+:root[data-skin="keenon"] .bar{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--k-card) 88%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--k-card-line);
+  box-shadow:0 6px 26px rgba(11,49,87,.055);
+  padding:10px 24px;min-height:64px;
+}
+:root[data-skin="keenon"] .bar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,#0B3157,#11579D 42%,#2E7DC9 68%,rgba(46,125,201,0));
+  opacity:.9;pointer-events:none;
+}
+:root[data-skin="keenon"] .brand{position:relative;padding-left:14px;align-items:center}
+:root[data-skin="keenon"] .brand::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:5px;height:24px;border-radius:3px;background:var(--k-grad);
+  box-shadow:0 4px 12px rgba(17,87,157,.35);
+}
+:root[data-skin="keenon"] .brand-name{font-size:19px;font-weight:800;letter-spacing:-.022em;color:var(--ink)}
+:root[data-skin="keenon"] .brand-sub{font-size:12.5px;color:var(--ink-3);font-weight:500}
+
+/* ---------- 分段控件：胶囊 + 渐变选中 ---------- */
+:root[data-skin="keenon"] .seg{
+  border:1px solid var(--k-card-line);background:var(--k-field);
+  padding:3px;box-shadow:inset 0 1px 2px rgba(11,49,87,.04);
+}
+:root[data-skin="keenon"] .seg-thumb{
+  background:var(--k-grad);border:0;box-shadow:0 8px 18px rgba(17,87,157,.24);
+}
+:root[data-skin="keenon"] .seg button[aria-pressed="true"]{color:#fff}
+:root[data-skin="keenon"] .seg-skin button[aria-pressed="true"]{color:#fff;box-shadow:0 8px 18px rgba(17,87,157,.24)}
+:root[data-skin="keenon"] .seg-skin button:hover{background:transparent;color:var(--k-blue)}
+:root[data-skin="keenon"] .seg-skin button[aria-pressed="true"]:hover{color:#fff}
+
+/* ---------- 工具按钮 / 次按钮：白胶囊 ---------- */
+:root[data-skin="keenon"] .btn-ghost,
+:root[data-skin="keenon"] .btn-tool{
+  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:999px;
+  box-shadow:0 2px 6px rgba(11,49,87,.04);
+}
+:root[data-skin="keenon"] .btn-ghost:hover,
+:root[data-skin="keenon"] .btn-tool:hover{
+  background:var(--k-grad-soft);border-color:#CFE0F2;color:var(--k-blue);
+  box-shadow:0 8px 20px rgba(17,87,157,.12);transform:translateY(-1px);
+}
+
+/* ---------- 口径条：白卡 + 柔和内格 ---------- */
+:root[data-skin="keenon"] .cond{
+  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:18px;
+  box-shadow:var(--k-shadow);padding:10px 8px;margin:12px 20px 0;
+}
+:root[data-skin="keenon"] .citem select,
+:root[data-skin="keenon"] .citem input[type=number]{
+  background:var(--k-field);border:1px solid var(--k-field-line);border-radius:10px;
+}
+:root[data-skin="keenon"] .citem select:focus,
+:root[data-skin="keenon"] .citem input[type=number]:focus{
+  background:var(--k-card);border-color:var(--k-blue);
+  box-shadow:0 0 0 4px rgba(17,87,157,.13);
+}
+
+/* ---------- 参数卡 ---------- */
+:root[data-skin="keenon"] .group{
+  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:var(--r-card);
+  box-shadow:var(--k-shadow);
+}
+:root[data-skin="keenon"] .group-no{
+  background:var(--k-grad);color:#fff;border:0;border-radius:9px;
+  box-shadow:0 6px 14px rgba(17,87,157,.26);
+}
+:root[data-skin="keenon"] .group-title{font-size:16px;font-weight:800;letter-spacing:-.012em}
+:root[data-skin="keenon"] .group-note{color:var(--ink-3)}
+
+/* ---------- 输入框 ---------- */
+:root[data-skin="keenon"] .field{
+  background:var(--k-field);border:1px solid var(--k-field-line);border-radius:12px;
+}
+:root[data-skin="keenon"] .field:focus-within{
+  background:var(--k-card);border-color:var(--k-blue);
+  box-shadow:0 0 0 4px rgba(17,87,157,.13);
+}
+:root[data-skin="keenon"] .field input{background:transparent;font-weight:700}
+:root[data-skin="keenon"] .prov,
+:root[data-skin="keenon"] .assume{
+  background:var(--k-grad-soft);border:0;border-radius:7px;color:var(--k-blue);font-weight:700;
+}
+:root[data-skin="keenon"] .assume::before{background:var(--k-grad)}
+
+/* ---------- 滑杆 ---------- */
+:root[data-skin="keenon"] .param-range::-webkit-slider-thumb{
+  background:var(--k-grad);border:3px solid #fff;
+  box-shadow:0 4px 12px rgba(17,87,157,.34);
+}
+:root[data-skin="keenon"] .param-range::-moz-range-thumb{
+  background:#11579D;border:3px solid #fff;box-shadow:0 4px 12px rgba(17,87,157,.34);
+}
+:root[data-skin="keenon"] .param-range::-webkit-slider-runnable-track{
+  background:linear-gradient(90deg,#CFE0F2,#E8F0F9);border-radius:999px;
+}
+
+/* ---------- 读数窗：品牌渐变英雄卡 ---------- */
+:root[data-skin="keenon"] .readout{
+  background:var(--k-grad);border:0;border-radius:26px;
+  box-shadow:var(--k-shadow-blue);padding:20px 24px 22px;position:relative;
+  background:
+    radial-gradient(300px 300px at 94% -18%, rgba(255,255,255,.18), transparent 66%),
+    var(--k-grad);
+}
+:root[data-skin="keenon"] .readout::after{content:none}
+:root[data-skin="keenon"] .readout-top{border-bottom:1px solid rgba(255,255,255,.20);padding-bottom:10px;margin-bottom:12px}
+:root[data-skin="keenon"] .readout-label{color:rgba(255,255,255,.88);letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+:root[data-skin="keenon"] .readout-basis{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);
+  color:#fff;border-radius:999px;font-weight:600;
+}
+:root[data-skin="keenon"] .readout-digits{color:#fff;font-weight:800;letter-spacing:-.028em}
+:root[data-skin="keenon"] .readout-digits .dg{border-right:0;padding:0}
+:root[data-skin="keenon"] .readout-digits .cur{
+  align-self:baseline;padding-top:0;font-size:.46em;margin-right:.05em;
+  color:rgba(255,255,255,.88);
+}
+:root[data-skin="keenon"] .readout-digits .dg.sep,
+:root[data-skin="keenon"] .readout-digits .dg.unit{color:rgba(255,255,255,.72);padding-left:.02em}
+:root[data-skin="keenon"] .readout-digits .dg.sep{min-width:.26em}
+:root[data-skin="keenon"] .readout-sub{border-top:1px solid rgba(255,255,255,.20);color:rgba(255,255,255,.93);font-size:15px}
+:root[data-skin="keenon"] .readout-sub::before{
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.30);color:#fff;border-radius:999px;
+}
+:root[data-skin="keenon"] .readout-digits.neg{color:#FFD9DB}
+:root[data-skin="keenon"] .readout-sub.neg{color:#FFE3E4}
+
+/* ---------- 基准复现 / KPI / 组合 / 图表：统一白卡 ---------- */
+:root[data-skin="keenon"] .bench{
+  background:var(--k-grad-soft);border:1px solid #DCE9F7;border-radius:20px;box-shadow:none;
+}
+:root[data-skin="keenon"] .bench-head h2{color:var(--k-blue)}
+:root[data-skin="keenon"] .kpi,
+:root[data-skin="keenon"] .combo-head,
+:root[data-skin="keenon"] .chart-card,
+:root[data-skin="keenon"] .details,
+:root[data-skin="keenon"] .foot-note{
+  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:var(--r-card);
+  box-shadow:var(--k-shadow);
+}
+:root[data-skin="keenon"] .kpi{border-top:0;padding:2px 0}
+:root[data-skin="keenon"] .kpi-head{border-bottom:1px solid var(--k-card-line);padding:14px 20px}
+:root[data-skin="keenon"] .kpi-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+:root[data-skin="keenon"] .kpi-row{border-bottom:1px solid #F1F5FA;padding:9px 20px}
+:root[data-skin="keenon"] .kpi-dots{border-bottom:1px solid #E6EDF6;transform:translateY(-4px)}
+:root[data-skin="keenon"] .kpi-val{font-size:16px;font-weight:800;color:var(--ink)}
+:root[data-skin="keenon"] .kpi-val.pos{color:var(--k-blue)}
+:root[data-skin="keenon"] .kpi-foot{border-top:1px solid var(--k-card-line);padding:10px 20px 12px;font-size:13px}
+
+/* ---------- 机型卡 ---------- */
+:root[data-skin="keenon"] .mcard,
+:root[data-skin="keenon"] .up-item{
+  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:18px;
+  box-shadow:0 4px 14px rgba(11,49,87,.05);
+  transition:transform 240ms var(--ease),box-shadow 240ms var(--ease),border-color 240ms var(--ease);
+}
+:root[data-skin="keenon"] .mcard:hover,
+:root[data-skin="keenon"] .up-item:hover{
+  transform:translateY(-3px);border-color:#C9DDF1;box-shadow:0 16px 34px rgba(17,87,157,.13);
+}
+:root[data-skin="keenon"] .mcard-id{background:var(--k-grad);color:#fff;border:0;border-radius:8px}
+
+/* ---------- 主按钮 ---------- */
+:root[data-skin="keenon"] .btn-primary{
+  background:var(--k-grad);border:0;border-radius:999px;color:#fff;
+  box-shadow:0 10px 24px rgba(17,87,157,.28);
+}
+:root[data-skin="keenon"] .btn-primary:hover{
+  box-shadow:0 16px 32px rgba(17,87,157,.34);transform:translateY(-2px);
+}
+:root[data-skin="keenon"] .btn-apply{
+  background:var(--k-grad);border:0;color:#fff;border-radius:999px;
+}
+
+/* ---------- 表格（明细 / 窄屏卡） ---------- */
+:root[data-skin="keenon"] .dtable th{
+  background:var(--k-grad-soft);color:var(--k-navy);font-weight:700;
+  border-bottom:1px solid #DCE9F7;
+}
+:root[data-skin="keenon"] .dtable td{border-bottom:1px solid #F1F5FA}
+
+/* ---------- 打印：压平渐变，省墨、保可读 ---------- */
+
+/* ---------- 窄屏：收紧内边距，避免顶栏被挤到裁切 ---------- */
+@media (max-width:900px){
+  :root[data-skin="keenon"] .bar{padding:8px 12px;min-height:56px}
+  :root[data-skin="keenon"] .cond{margin:10px 12px 0;padding:8px 6px;border-radius:14px}
+  :root[data-skin="keenon"] .readout{padding:16px 18px 18px;border-radius:20px}
+  :root[data-skin="keenon"] .readout-digits{letter-spacing:-.02em}
+  :root[data-skin="keenon"] .group{border-radius:18px}
+}
+@media print{
+  :root[data-skin="keenon"] body{background:#fff !important}
+  :root[data-skin="keenon"] .bar{position:static;background:#fff !important;box-shadow:none !important;backdrop-filter:none !important}
+  :root[data-skin="keenon"] .readout{
+    background:#fff !important;border:1.5px solid #11579D !important;box-shadow:none !important;
+  }
+  :root[data-skin="keenon"] .readout::after{display:none !important}
+  :root[data-skin="keenon"] .readout-label,
+  :root[data-skin="keenon"] .readout-digits,
+  :root[data-skin="keenon"] .readout-sub{color:#0B3157 !important}
+  :root[data-skin="keenon"] .readout-digits .cur,
+  :root[data-skin="keenon"] .readout-digits .dg.sep,
+  :root[data-skin="keenon"] .readout-digits .dg.unit{color:#5A6672 !important}
+  :root[data-skin="keenon"] .readout-sub::before,
+  :root[data-skin="keenon"] .readout-basis{background:#EEF2F7 !important;color:#11579D !important;border-color:#C9D8E8 !important}
+  :root[data-skin="keenon"] .kpi,
+  :root[data-skin="keenon"] .group,
+  :root[data-skin="keenon"] .combo-head,
+  :root[data-skin="keenon"] .chart-card,
+  :root[data-skin="keenon"] .cond{box-shadow:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -3822,7 +4098,7 @@ var COUNTRY_DATA = {"meta":{"generated_by":"fetch-country-data.py","month_hours_
    这一块由 update-fx.py 按下面的标记正则替换，不要手改。
    ============================================================ */
 /* FX_SNAPSHOT_START */
-window.FX_SNAPSHOT = {"DE":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"FR":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"IT":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"ES":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"NL":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"BE":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"AT":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"IE":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"PT":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"FI":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"GR":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"SK":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"SI":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"LT":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"LV":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"EE":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"LU":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"HR":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"MT":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"CY":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"BG":{"fx":1.0,"cur":"EUR","date":"2026-11-20","src":"base"},"CH":{"fx":0.9223,"cur":"CHF","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"GB":{"fx":0.8374,"cur":"GBP","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"SE":{"fx":11.2125,"cur":"SEK","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"NO":{"fx":10.718,"cur":"NOK","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"DK":{"fx":7.4746,"cur":"DKK","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"PL":{"fx":4.4583,"cur":"PLN","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"CZ":{"fx":24.469,"cur":"CZK","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"HU":{"fx":373.55,"cur":"HUF","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"RO":{"fx":5.3493,"cur":"RON","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"RS":{"fx":117.6703,"cur":"RSD","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"TR":{"fx":55.5788,"cur":"TRY","date":"2026-11-20","src":"ECB 官方日更 XML + jsDelivr/er-api 补缺"},"AE":{"fx":4.03,"cur":"AED","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"},"SA":{"fx":4.115,"cur":"SAR","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"},"QA":{"fx":3.994,"cur":"QAR","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"},"KW":{"fx":0.343,"cur":"KWD","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"},"OM":{"fx":0.422,"cur":"OMR","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"},"BH":{"fx":0.413,"cur":"BHD","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"},"IL":{"fx":3.624,"cur":"ILS","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"},"JO":{"fx":0.82,"cur":"JOD","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"},"EG":{"fx":60.162,"cur":"EGP","date":"2026-11-28","src":"2026-11-28 参考中间价（jsDelivr / er-api）"}};
+window.FX_SNAPSHOT = {"DE": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "FR": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "IT": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "ES": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "NL": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "BE": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "AT": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "IE": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "PT": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "FI": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "GR": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "SK": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "SI": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "LT": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "LV": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "EE": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "LU": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "HR": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "MT": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "CY": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "BG": {"fx": 1.0, "cur": "EUR", "date": "2026-12-04", "src": "base"}, "CH": {"fx": 0.9223, "cur": "CHF", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "GB": {"fx": 0.8341, "cur": "GBP", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "SE": {"fx": 11.236, "cur": "SEK", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "NO": {"fx": 10.7485, "cur": "NOK", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "DK": {"fx": 7.4731, "cur": "DKK", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "PL": {"fx": 4.449, "cur": "PLN", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "CZ": {"fx": 24.398, "cur": "CZK", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "HU": {"fx": 369.65, "cur": "HUF", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "RO": {"fx": 5.3496, "cur": "RON", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "RS": {"fx": 117.677, "cur": "RSD", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "TR": {"fx": 55.082, "cur": "TRY", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "AE": {"fx": 3.9774, "cur": "AED", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "SA": {"fx": 4.0614, "cur": "SAR", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "QA": {"fx": 3.9422, "cur": "QAR", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "KW": {"fx": 0.341, "cur": "KWD", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "OM": {"fx": 0.417, "cur": "OMR", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "BH": {"fx": 0.4072, "cur": "BHD", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "IL": {"fx": 3.5488, "cur": "ILS", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "JO": {"fx": 0.7679, "cur": "JOD", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}, "EG": {"fx": 58.3995, "cur": "EGP", "date": "2026-12-04", "src": "ECB 官方日更 XML + jsDelivr/er-api 补缺"}};
 /* FX_SNAPSHOT_END */
 
 /* === COMBO-DATA-BEGIN === */
