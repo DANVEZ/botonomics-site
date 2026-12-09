@@ -1629,10 +1629,11 @@ html[dir="rtl"] .scale{direction:ltr}
 html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
 
 /* ============================================================
-   KEENON BRAND LAYER · v3（2026-12-09）
-   目标：把「校准台式」外观换成擎朗品牌语言——
-        蓝渐变英雄读数、白色浮卡、柔和投影、圆角胶囊控件。
-   范围：只在 data-skin="keenon" 下生效；不改布局、不改计算、不改 DOM。
+   KEENON BRAND LAYER · v4（2026-12-09）
+   把「校准台式」外观换成擎朗品牌语言：蓝渐变读数卡、磨砂顶栏、
+   白卡体系、渐变胶囊控件。仅 data-skin="keenon" 生效，不动布局/计算/DOM。
+   v4 依独立评审修订：暗色 token、打印压平、状态类特异性、RTL、
+   reduced-motion、阴影裁切、断点内边距。
    ============================================================ */
 
 :root[data-skin="keenon"]{
@@ -1642,24 +1643,30 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
   --k-grad-soft:linear-gradient(135deg,#F4F8FD 0%,#EAF2FB 100%);
   --k-card:#FFFFFF;
   --k-card-line:#E7EEF7;
+  --k-line-soft:#F1F5FA;
   --k-field:#F7FAFD;
   --k-field-line:#DFE8F3;
-  --k-shadow:0 10px 30px rgba(11,49,87,.07);
-  --k-shadow-lg:0 18px 46px rgba(11,49,87,.16);
-  --k-shadow-blue:0 14px 34px rgba(17,87,157,.26);
-  --r-card:22px;
-  --r:12px;
+  --k-hover-line:#CFE0F2;
+  --k-shadow:0 12px 28px -10px rgba(11,49,87,.20);
+  --k-shadow-lg:0 18px 44px -14px rgba(11,49,87,.26);
+  --k-shadow-blue:0 16px 36px -12px rgba(17,87,157,.45);
+  --k-r-card:22px;
+  --k-r:12px;
 }
 :root[data-skin="keenon"][data-theme="dark"]{
   --k-grad:linear-gradient(118deg,#07192B 0%,#0F3A61 48%,#1A5C96 100%);
   --k-grad-soft:linear-gradient(135deg,#0C1E30 0%,#102A42 100%);
   --k-card:#0F2438;
   --k-card-line:#223A52;
+  --k-line-soft:#1B2F45;
   --k-field:#0C1E30;
   --k-field-line:#27405A;
-  --k-shadow:0 10px 30px rgba(0,0,0,.38);
-  --k-shadow-lg:0 18px 46px rgba(0,0,0,.52);
-  --k-shadow-blue:0 14px 34px rgba(0,0,0,.45);
+  --k-hover-line:#2E4C6B;
+  --k-blue:#9CC9F2;
+  --k-navy:#E8EEF5;
+  --k-shadow:0 12px 28px -10px rgba(0,0,0,.55);
+  --k-shadow-lg:0 18px 44px -14px rgba(0,0,0,.62);
+  --k-shadow-blue:0 16px 36px -12px rgba(0,0,0,.62);
 }
 @media (prefers-color-scheme: dark){
   :root[data-skin="keenon"]:not([data-theme="light"]){
@@ -1667,60 +1674,66 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
     --k-grad-soft:linear-gradient(135deg,#0C1E30 0%,#102A42 100%);
     --k-card:#0F2438;
     --k-card-line:#223A52;
+    --k-line-soft:#1B2F45;
     --k-field:#0C1E30;
     --k-field-line:#27405A;
-    --k-shadow:0 10px 30px rgba(0,0,0,.38);
-    --k-shadow-lg:0 18px 46px rgba(0,0,0,.52);
-    --k-shadow-blue:0 14px 34px rgba(0,0,0,.45);
+    --k-hover-line:#2E4C6B;
+    --k-blue:#9CC9F2;
+    --k-navy:#E8EEF5;
+    --k-shadow:0 12px 28px -10px rgba(0,0,0,.55);
+    --k-shadow-lg:0 18px 44px -14px rgba(0,0,0,.62);
+    --k-shadow-blue:0 16px 36px -12px rgba(0,0,0,.62);
   }
 }
 
-/* ---------- 画布：白底 + 顶部极淡品牌雾 ---------- */
+/* ---------- 画布：沿用主题 token，明暗都成立 ---------- */
 :root[data-skin="keenon"] body{
   background:
-    radial-gradient(1100px 420px at 78% -8%, rgba(46,125,201,.10), transparent 62%),
-    linear-gradient(180deg,#F7FAFD 0%,#FFFFFF 420px);
+    radial-gradient(1100px 420px at 78% -8%, var(--accent-soft) 0, transparent 62%),
+    var(--ground);
   background-attachment:fixed,fixed;
 }
 
-/* ---------- 顶栏：磨砂白 + 渐细细线 ---------- */
+/* ---------- 顶栏：磨砂白（模糊放在伪元素上，避免给 fixed 弹层造包含块） ---------- */
 :root[data-skin="keenon"] .bar{
   position:sticky;top:0;z-index:20;
-  background:color-mix(in srgb,var(--k-card) 88%,transparent);
-  -webkit-backdrop-filter:blur(16px) saturate(150%);
-  backdrop-filter:blur(16px) saturate(150%);
+  background:var(--k-card);
   border-bottom:1px solid var(--k-card-line);
-  box-shadow:0 6px 26px rgba(11,49,87,.055);
+  box-shadow:0 6px 24px -14px rgba(11,49,87,.45);
   padding:10px 24px;min-height:64px;
 }
-:root[data-skin="keenon"] .bar::after{
-  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
-  background:linear-gradient(90deg,#0B3157,#11579D 42%,#2E7DC9 68%,rgba(46,125,201,0));
-  opacity:.9;pointer-events:none;
+:root[data-skin="keenon"] .bar::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--k-card) 86%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
 }
-:root[data-skin="keenon"] .brand{position:relative;padding-left:14px;align-items:center}
+:root[data-skin="keenon"] .bar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#0B3157,#11579D 42%,#2E7DC9 68%,rgba(46,125,201,0));
+  opacity:.9;
+}
+:root[data-skin="keenon"] .brand{position:relative;padding-inline-start:14px}
 :root[data-skin="keenon"] .brand::before{
-  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  content:"";position:absolute;inset-inline-start:0;left:auto;top:50%;transform:translateY(-50%);
   width:5px;height:24px;border-radius:3px;background:var(--k-grad);
   box-shadow:0 4px 12px rgba(17,87,157,.35);
 }
 :root[data-skin="keenon"] .brand-name{font-size:19px;font-weight:800;letter-spacing:-.022em;color:var(--ink)}
 :root[data-skin="keenon"] .brand-sub{font-size:12.5px;color:var(--ink-3);font-weight:500}
 
-/* ---------- 分段控件：胶囊 + 渐变选中 ---------- */
+/* ---------- 分段控件：2px 内距，与 .seg-thumb 的 2px inset 对齐 ---------- */
 :root[data-skin="keenon"] .seg{
   border:1px solid var(--k-card-line);background:var(--k-field);
-  padding:3px;box-shadow:inset 0 1px 2px rgba(11,49,87,.04);
+  padding:2px;box-shadow:inset 0 1px 2px rgba(11,49,87,.04);
 }
-:root[data-skin="keenon"] .seg-thumb{
-  background:var(--k-grad);border:0;box-shadow:0 8px 18px rgba(17,87,157,.24);
-}
+:root[data-skin="keenon"] .seg-thumb{background:var(--k-grad);border:0;box-shadow:0 6px 16px -4px rgba(17,87,157,.45)}
 :root[data-skin="keenon"] .seg button[aria-pressed="true"]{color:#fff}
-:root[data-skin="keenon"] .seg-skin button[aria-pressed="true"]{color:#fff;box-shadow:0 8px 18px rgba(17,87,157,.24)}
 :root[data-skin="keenon"] .seg-skin button:hover{background:transparent;color:var(--k-blue)}
+:root[data-skin="keenon"] .seg-skin button[aria-pressed="true"]{color:#fff;box-shadow:0 6px 16px -4px rgba(17,87,157,.45)}
 :root[data-skin="keenon"] .seg-skin button[aria-pressed="true"]:hover{color:#fff}
 
-/* ---------- 工具按钮 / 次按钮：白胶囊 ---------- */
+/* ---------- 次按钮 / 工具按钮 ---------- */
 :root[data-skin="keenon"] .btn-ghost,
 :root[data-skin="keenon"] .btn-tool{
   background:var(--k-card);border:1px solid var(--k-card-line);border-radius:999px;
@@ -1728,88 +1741,91 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
 }
 :root[data-skin="keenon"] .btn-ghost:hover,
 :root[data-skin="keenon"] .btn-tool:hover{
-  background:var(--k-grad-soft);border-color:#CFE0F2;color:var(--k-blue);
-  box-shadow:0 8px 20px rgba(17,87,157,.12);transform:translateY(-1px);
+  background:var(--k-grad-soft);border-color:var(--k-hover-line);color:var(--k-blue);
+  box-shadow:0 8px 18px -8px rgba(17,87,157,.35);transform:translateY(-1px);
 }
 
-/* ---------- 口径条：白卡 + 柔和内格 ---------- */
+/* ---------- 口径条 ---------- */
 :root[data-skin="keenon"] .cond{
   background:var(--k-card);border:1px solid var(--k-card-line);border-radius:18px;
   box-shadow:var(--k-shadow);padding:10px 8px;margin:12px 20px 0;
 }
 :root[data-skin="keenon"] .citem select,
 :root[data-skin="keenon"] .citem input[type=number]{
-  background:var(--k-field);border:1px solid var(--k-field-line);border-radius:10px;
+  background:var(--k-field);border:1px solid var(--k-field-line);border-radius:var(--k-r);
 }
 :root[data-skin="keenon"] .citem select:focus,
 :root[data-skin="keenon"] .citem input[type=number]:focus{
-  background:var(--k-card);border-color:var(--k-blue);
-  box-shadow:0 0 0 4px rgba(17,87,157,.13);
+  background:var(--k-card);border-color:var(--k-blue);box-shadow:0 0 0 4px rgba(17,87,157,.13);
 }
 
 /* ---------- 参数卡 ---------- */
 :root[data-skin="keenon"] .group{
-  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:var(--r-card);
-  box-shadow:var(--k-shadow);
+  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:var(--k-r-card);
+  box-shadow:var(--k-shadow);padding:16px 18px 10px;margin-bottom:18px;
 }
+:root[data-skin="keenon"] .group-head{padding-bottom:10px;margin-bottom:10px}
+:root[data-skin="keenon"] .group-head .group-note{max-width:54%;line-height:1.45}
+:root[data-skin="keenon"] .group:last-child{margin-bottom:6px}
 :root[data-skin="keenon"] .group-no{
-  background:var(--k-grad);color:#fff;border:0;border-radius:9px;
-  box-shadow:0 6px 14px rgba(17,87,157,.26);
+  background:var(--k-grad);color:#fff;border:0;border-radius:9px;padding:1px 6px;
+  box-shadow:0 6px 14px -4px rgba(17,87,157,.45);
 }
 :root[data-skin="keenon"] .group-title{font-size:16px;font-weight:800;letter-spacing:-.012em}
-:root[data-skin="keenon"] .group-note{color:var(--ink-3)}
+:root[data-skin="keenon"]:not([dir="rtl"]) .group-title{letter-spacing:-.012em}
 
-/* ---------- 输入框 ---------- */
+/* ---------- 输入与徽标 ---------- */
 :root[data-skin="keenon"] .field{
-  background:var(--k-field);border:1px solid var(--k-field-line);border-radius:12px;
+  background:var(--k-field);border:1px solid var(--k-field-line);border-radius:var(--k-r);
 }
 :root[data-skin="keenon"] .field:focus-within{
-  background:var(--k-card);border-color:var(--k-blue);
-  box-shadow:0 0 0 4px rgba(17,87,157,.13);
+  background:var(--k-card);border-color:var(--k-blue);box-shadow:0 0 0 4px rgba(17,87,157,.13);
 }
 :root[data-skin="keenon"] .field input{background:transparent;font-weight:700}
 :root[data-skin="keenon"] .prov,
 :root[data-skin="keenon"] .assume{
-  background:var(--k-grad-soft);border:0;border-radius:7px;color:var(--k-blue);font-weight:700;
+  background:var(--k-grad-soft);border:1px solid transparent;border-radius:7px;
+  color:var(--k-blue);font-weight:700;
+}
+:root[data-skin="keenon"] .prov:hover,
+:root[data-skin="keenon"] .assume:hover{
+  background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink);
 }
 :root[data-skin="keenon"] .assume::before{background:var(--k-grad)}
 
 /* ---------- 滑杆 ---------- */
 :root[data-skin="keenon"] .param-range::-webkit-slider-thumb{
-  background:var(--k-grad);border:3px solid #fff;
-  box-shadow:0 4px 12px rgba(17,87,157,.34);
+  background:var(--k-grad);border:3px solid var(--k-card);box-shadow:0 4px 12px -2px rgba(17,87,157,.45);
 }
 :root[data-skin="keenon"] .param-range::-moz-range-thumb{
-  background:#11579D;border:3px solid #fff;box-shadow:0 4px 12px rgba(17,87,157,.34);
+  background:var(--k-blue);border:3px solid var(--k-card);box-shadow:0 4px 12px -2px rgba(17,87,157,.45);
 }
 :root[data-skin="keenon"] .param-range::-webkit-slider-runnable-track{
-  background:linear-gradient(90deg,#CFE0F2,#E8F0F9);border-radius:999px;
+  background:linear-gradient(90deg,var(--k-field-line),var(--k-line-soft));border-radius:999px;
 }
 
 /* ---------- 读数窗：品牌渐变英雄卡 ---------- */
 :root[data-skin="keenon"] .readout{
-  background:var(--k-grad);border:0;border-radius:26px;
-  box-shadow:var(--k-shadow-blue);padding:20px 24px 22px;position:relative;
   background:
     radial-gradient(300px 300px at 94% -18%, rgba(255,255,255,.18), transparent 66%),
     var(--k-grad);
+  border:0;border-radius:26px;box-shadow:var(--k-shadow-blue);padding:20px 24px 22px;position:relative;
 }
 :root[data-skin="keenon"] .readout::after{content:none}
 :root[data-skin="keenon"] .readout-top{border-bottom:1px solid rgba(255,255,255,.20);padding-bottom:10px;margin-bottom:12px}
-:root[data-skin="keenon"] .readout-label{color:rgba(255,255,255,.88);letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+:root[data-skin="keenon"] .readout-label{
+  color:rgba(255,255,255,.88);font-size:11.5px;text-transform:uppercase;
+}
+:root[data-skin="keenon"]:not([dir="rtl"]) .readout-label{letter-spacing:.06em}
 :root[data-skin="keenon"] .readout-basis{
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);
   color:#fff;border-radius:999px;font-weight:600;
 }
 :root[data-skin="keenon"] .readout-digits{color:#fff;font-weight:800;letter-spacing:-.028em}
 :root[data-skin="keenon"] .readout-digits .dg{border-right:0;padding:0}
-:root[data-skin="keenon"] .readout-digits .cur{
-  align-self:baseline;padding-top:0;font-size:.46em;margin-right:.05em;
-  color:rgba(255,255,255,.88);
-}
+:root[data-skin="keenon"] .readout-digits .cur{align-self:baseline;padding-top:0;font-size:.46em;margin-right:.05em;color:rgba(255,255,255,.88)}
 :root[data-skin="keenon"] .readout-digits .dg.sep,
-:root[data-skin="keenon"] .readout-digits .dg.unit{color:rgba(255,255,255,.72);padding-left:.02em}
-:root[data-skin="keenon"] .readout-digits .dg.sep{min-width:.26em}
+:root[data-skin="keenon"] .readout-digits .dg.unit{color:rgba(255,255,255,.72)}
 :root[data-skin="keenon"] .readout-sub{border-top:1px solid rgba(255,255,255,.20);color:rgba(255,255,255,.93);font-size:15px}
 :root[data-skin="keenon"] .readout-sub::before{
   background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.30);color:#fff;border-radius:999px;
@@ -1817,92 +1833,172 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
 :root[data-skin="keenon"] .readout-digits.neg{color:#FFD9DB}
 :root[data-skin="keenon"] .readout-sub.neg{color:#FFE3E4}
 
-/* ---------- 基准复现 / KPI / 组合 / 图表：统一白卡 ---------- */
+/* ---------- 白卡体系 ---------- */
 :root[data-skin="keenon"] .bench{
-  background:var(--k-grad-soft);border:1px solid #DCE9F7;border-radius:20px;box-shadow:none;
+  background:var(--k-grad-soft);border:1px solid var(--k-field-line);border-radius:20px;box-shadow:none;
 }
 :root[data-skin="keenon"] .bench-head h2{color:var(--k-blue)}
 :root[data-skin="keenon"] .kpi,
 :root[data-skin="keenon"] .combo-head,
 :root[data-skin="keenon"] .chart-card,
 :root[data-skin="keenon"] .details,
-:root[data-skin="keenon"] .foot-note{
-  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:var(--r-card);
+:root[data-skin="keenon"] .foot-note,
+:root[data-skin="keenon"] .ruler{
+  background:var(--k-card);border:1px solid var(--k-card-line);border-radius:var(--k-r-card);
   box-shadow:var(--k-shadow);
 }
+:root[data-skin="keenon"] .foot-note{padding:14px 16px;max-width:65ch}
 :root[data-skin="keenon"] .kpi{border-top:0;padding:2px 0}
 :root[data-skin="keenon"] .kpi-head{border-bottom:1px solid var(--k-card-line);padding:14px 20px}
 :root[data-skin="keenon"] .kpi-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
-:root[data-skin="keenon"] .kpi-row{border-bottom:1px solid #F1F5FA;padding:9px 20px}
-:root[data-skin="keenon"] .kpi-dots{border-bottom:1px solid #E6EDF6;transform:translateY(-4px)}
+:root[data-skin="keenon"] .kpi-row{border-bottom:1px solid var(--k-line-soft);padding:9px 20px}
+:root[data-skin="keenon"] .kpi-dots{border-bottom:1px solid var(--k-card-line);transform:translateY(-4px)}
 :root[data-skin="keenon"] .kpi-val{font-size:16px;font-weight:800;color:var(--ink)}
 :root[data-skin="keenon"] .kpi-val.pos{color:var(--k-blue)}
+:root[data-skin="keenon"] .kpi-val.neg{color:var(--warn)}
+:root[data-skin="keenon"] .kpi-val.mute{color:var(--ink-3);font-weight:700}
 :root[data-skin="keenon"] .kpi-foot{border-top:1px solid var(--k-card-line);padding:10px 20px 12px;font-size:13px}
 
 /* ---------- 机型卡 ---------- */
 :root[data-skin="keenon"] .mcard,
 :root[data-skin="keenon"] .up-item{
   background:var(--k-card);border:1px solid var(--k-card-line);border-radius:18px;
-  box-shadow:0 4px 14px rgba(11,49,87,.05);
+  box-shadow:0 6px 16px -10px rgba(11,49,87,.30);
   transition:transform 240ms var(--ease),box-shadow 240ms var(--ease),border-color 240ms var(--ease);
 }
 :root[data-skin="keenon"] .mcard:hover,
 :root[data-skin="keenon"] .up-item:hover{
-  transform:translateY(-3px);border-color:#C9DDF1;box-shadow:0 16px 34px rgba(17,87,157,.13);
+  transform:translateY(-3px);border-color:var(--k-hover-line);box-shadow:0 16px 30px -14px rgba(17,87,157,.40);
 }
-:root[data-skin="keenon"] .mcard-id{background:var(--k-grad);color:#fff;border:0;border-radius:8px}
+:root[data-skin="keenon"] .mcard-id{
+  background:var(--k-grad);color:#fff;border:0;border-radius:8px;padding:2px 8px;
+}
+:root[data-skin="keenon"] .mcard-excluded{
+  border-style:dashed;border-color:var(--rule-strong);background:var(--panel-sunk);
+}
+:root[data-skin="keenon"] .mcard-excluded .mcard-id{
+  background:var(--panel-sunk);color:var(--ink-3);box-shadow:none;
+}
 
 /* ---------- 主按钮 ---------- */
 :root[data-skin="keenon"] .btn-primary{
   background:var(--k-grad);border:0;border-radius:999px;color:#fff;
-  box-shadow:0 10px 24px rgba(17,87,157,.28);
+  box-shadow:0 10px 22px -10px rgba(17,87,157,.55);
 }
 :root[data-skin="keenon"] .btn-primary:hover{
-  box-shadow:0 16px 32px rgba(17,87,157,.34);transform:translateY(-2px);
+  box-shadow:0 16px 30px -12px rgba(17,87,157,.60);transform:translateY(-2px);filter:brightness(1.06);
+}
+:root[data-skin="keenon"] .btn-primary[disabled]{
+  background:var(--ink-4);color:var(--on-accent);border-color:var(--ink-4);
+  box-shadow:none;transform:none;filter:none;opacity:1;cursor:not-allowed;
 }
 :root[data-skin="keenon"] .btn-apply{
   background:var(--k-grad);border:0;color:#fff;border-radius:999px;
 }
-
-/* ---------- 表格（明细 / 窄屏卡） ---------- */
-:root[data-skin="keenon"] .dtable th{
-  background:var(--k-grad-soft);color:var(--k-navy);font-weight:700;
-  border-bottom:1px solid #DCE9F7;
+:root[data-skin="keenon"] .btn-apply:hover{
+  box-shadow:0 8px 18px -8px rgba(17,87,157,.45);filter:brightness(1.06);
 }
-:root[data-skin="keenon"] .dtable td{border-bottom:1px solid #F1F5FA}
 
-/* ---------- 打印：压平渐变，省墨、保可读 ---------- */
+/* ---------- 表格 ---------- */
+:root[data-skin="keenon"] .dtable th{
+  background:var(--k-grad-soft);color:var(--k-navy);font-weight:700;border-bottom:1px solid var(--k-field-line);
+}
+:root[data-skin="keenon"] .dtable td{border-bottom:1px solid var(--k-line-soft)}
 
-/* ---------- 窄屏：收紧内边距，避免顶栏被挤到裁切 ---------- */
-@media (max-width:900px){
+/* ---------- 宽屏：左栏加宽，参数名与说明不再挤压 ---------- */
+@media screen and (min-width:1280px){
+  :root[data-skin="keenon"] main{grid-template-columns:minmax(470px,47fr) minmax(540px,53fr)}
+  :root[data-skin="keenon"] .col-in{padding:12px 16px 40px}
+}
+@media screen and (min-width:900px) and (max-width:1279px){
+  :root[data-skin="keenon"] main{grid-template-columns:minmax(400px,46fr) minmax(420px,54fr)}
+  :root[data-skin="keenon"] .col-in{padding:10px 12px 36px}
+  :root[data-skin="keenon"] .group{padding:14px 14px 8px}
+  :root[data-skin="keenon"] .bar{padding:6px 12px;min-height:56px}
+}
+@media screen and (max-width:900px){
   :root[data-skin="keenon"] .bar{padding:8px 12px;min-height:56px}
   :root[data-skin="keenon"] .cond{margin:10px 12px 0;padding:8px 6px;border-radius:14px}
   :root[data-skin="keenon"] .readout{padding:16px 18px 18px;border-radius:20px}
   :root[data-skin="keenon"] .readout-digits{letter-spacing:-.02em}
   :root[data-skin="keenon"] .group{border-radius:18px}
 }
+
+/* ---------- 降低动效偏好：取消新增位移 ---------- */
+@media (prefers-reduced-motion:reduce){
+  :root[data-skin="keenon"] .mcard:hover,
+  :root[data-skin="keenon"] .up-item:hover,
+  :root[data-skin="keenon"] .btn-primary:hover,
+  :root[data-skin="keenon"] .btn-ghost:hover,
+  :root[data-skin="keenon"] .btn-tool:hover{transform:none}
+}
+
+/* ---------- 打印：压平渐变与阴影，回到可读的黑白 ---------- */
 @media print{
-  :root[data-skin="keenon"] body{background:#fff !important}
-  :root[data-skin="keenon"] .bar{position:static;background:#fff !important;box-shadow:none !important;backdrop-filter:none !important}
-  :root[data-skin="keenon"] .readout{
-    background:#fff !important;border:1.5px solid #11579D !important;box-shadow:none !important;
+  :root[data-skin="keenon"]{
+    --ink:#0B3157;--ink-2:#333333;--ink-3:#5A5F66;--ink-4:#5A6672;
+    --rule:#E5EAF0;--rule-strong:#C9D0D8;--k-card:#FFFFFF;--k-card-line:#DCE9F7;
+    color-scheme:light;
   }
-  :root[data-skin="keenon"] .readout::after{display:none !important}
+  :root[data-skin="keenon"] body{background:#fff !important}
+  :root[data-skin="keenon"] .bar{
+    position:static;padding:0 0 2px;min-height:0;background:#fff;
+    box-shadow:none;border-bottom:0;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  }
+  :root[data-skin="keenon"] .bar::before,
+  :root[data-skin="keenon"] .bar::after{display:none !important}
+  :root[data-skin="keenon"] .brand-name{font-size:13px}
+  :root[data-skin="keenon"] .cond{
+    margin:0;padding:0 0 5px;border:0;border-bottom:1px solid #999;border-radius:0;
+    background:#fff;box-shadow:none;
+  }
+  :root[data-skin="keenon"] .group{
+    padding:0;margin-bottom:7px;border:0;border-radius:0;background:none;box-shadow:none;
+  }
+  :root[data-skin="keenon"] .group-head{padding-bottom:3px;margin-bottom:4px}
+  :root[data-skin="keenon"] .group-no{
+    background:#fff !important;color:#0B3157 !important;border:1px solid #11579D;box-shadow:none;
+  }
+  :root[data-skin="keenon"] .readout{
+    background:#fff !important;border:1.5px solid #11579D !important;border-radius:6px;
+    box-shadow:none !important;padding:6px 10px 7px;
+  }
   :root[data-skin="keenon"] .readout-label,
   :root[data-skin="keenon"] .readout-digits,
   :root[data-skin="keenon"] .readout-sub{color:#0B3157 !important}
   :root[data-skin="keenon"] .readout-digits .cur,
   :root[data-skin="keenon"] .readout-digits .dg.sep,
   :root[data-skin="keenon"] .readout-digits .dg.unit{color:#5A6672 !important}
-  :root[data-skin="keenon"] .readout-sub::before,
-  :root[data-skin="keenon"] .readout-basis{background:#EEF2F7 !important;color:#11579D !important;border-color:#C9D8E8 !important}
+  :root[data-skin="keenon"] .readout-digits.neg,
+  :root[data-skin="keenon"] .readout-sub.neg{color:#A00C18 !important}
+  :root[data-skin="keenon"] .readout-top,
+  :root[data-skin="keenon"] .readout-sub{border-color:#C9D8E8 !important}
+  :root[data-skin="keenon"] .readout-basis,
+  :root[data-skin="keenon"] .readout-sub::before{
+    background:#EEF2F7 !important;color:#11579D !important;border-color:#C9D8E8 !important;
+  }
   :root[data-skin="keenon"] .kpi,
-  :root[data-skin="keenon"] .group,
   :root[data-skin="keenon"] .combo-head,
   :root[data-skin="keenon"] .chart-card,
-  :root[data-skin="keenon"] .cond{box-shadow:none !important}
+  :root[data-skin="keenon"] .details,
+  :root[data-skin="keenon"] .foot-note,
+  :root[data-skin="keenon"] .bench,
+  :root[data-skin="keenon"] .ruler,
+  :root[data-skin="keenon"] .mcard,
+  :root[data-skin="keenon"] .up-item{
+    box-shadow:none !important;background:#fff !important;border-color:#C9D0D8 !important;
+  }
+  :root[data-skin="keenon"] .kpi-head{padding:4px 10px 3px}
+  :root[data-skin="keenon"] .kpi-row{padding:2px 10px;border-color:#E5EAF0}
+  :root[data-skin="keenon"] .kpi-foot{padding:5px 10px}
+  :root[data-skin="keenon"] .foot-note{padding:0 2px;max-width:65ch}
+  :root[data-skin="keenon"] .mcard-id,
+  :root[data-skin="keenon"] .btn-apply{
+    background:#fff !important;color:#0B3157 !important;border:1px solid #11579D;box-shadow:none;
+  }
+  :root[data-skin="keenon"] .mcard-excluded{border-style:dashed !important}
+  :root[data-skin="keenon"] .dtable th{background:#EEF2F7 !important;color:#0B3157 !important}
 }
-
 </style>
 </head>
 <body>
