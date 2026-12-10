@@ -1723,7 +1723,7 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
    height .72em ≈ cap-height，跟随字号缩放；间距 8px 读作字间距而非贴边。 */
 :root[data-skin="keenon"] .brand-name::before{
   content:"";display:inline-block;vertical-align:baseline;
-  width:5px;height:.72em;border-radius:999px;margin-inline-end:8px;
+  width:.26em;height:.72em;border-radius:999px;margin-inline-end:8px;
   background:var(--k-grad);
   box-shadow:0 3px 10px -2px rgba(17,87,157,.40);
 }
@@ -1926,6 +1926,7 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
 @media screen and (max-width:900px){
   :root[data-skin="keenon"] .bar{padding:8px 12px;min-height:56px}
   :root[data-skin="keenon"] .brand{gap:9px}
+  :root[data-skin="keenon"][dir="rtl"] .brand{gap:12px}
   :root[data-skin="keenon"] .cond{margin:10px 12px 0;padding:8px 6px;border-radius:14px}
   :root[data-skin="keenon"] .readout{padding:16px 18px 18px;border-radius:20px}
   :root[data-skin="keenon"] .readout-digits{letter-spacing:-.02em}
@@ -1955,9 +1956,10 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
   }
   :root[data-skin="keenon"] .bar::before,
   :root[data-skin="keenon"] .bar::after{display:none !important}
-  /* 数据来源面板默认展开（屏幕），打印只留标题行，避免把 A4 撑成多页 */
+  /* 数据来源面板默认展开（屏幕），打印只留标题行，避免把 A4 撑成多页。
+     注意：这两条不带 skin 前缀——open 是共享 DOM，所有皮肤都会默认展开，
+     打印必须一起收敛，否则 whitespace/paper 也会被撑成多页。 */
   #srcPanel .dbody{display:none !important}
-  #srcPanel>summary{cursor:default}
   :root[data-skin="keenon"] .brand-name{font-size:13px}
   :root[data-skin="keenon"] .brand-name::before{
     background:#11579D !important;box-shadow:none;
