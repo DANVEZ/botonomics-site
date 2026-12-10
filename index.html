@@ -1713,13 +1713,20 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
   background:linear-gradient(90deg,#0B3157,#11579D 42%,#2E7DC9 68%,rgba(46,125,201,0));
   opacity:.9;
 }
-:root[data-skin="keenon"] .brand{position:relative;padding-inline-start:14px}
-:root[data-skin="keenon"] .brand::before{
-  content:"";position:absolute;inset-inline-start:0;left:auto;top:50%;transform:translateY(-50%);
-  width:5px;height:24px;border-radius:3px;background:var(--k-grad);
-  box-shadow:0 4px 12px rgba(17,87,157,.35);
+:root[data-skin="keenon"] .brand{gap:11px}
+:root[data-skin="keenon"][dir="rtl"] .brand{gap:16px}
+:root[data-skin="keenon"] .brand-name{
+  font-size:19px;font-weight:800;letter-spacing:-.022em;color:var(--ink);
+  direction:ltr;unicode-bidi:isolate;
 }
-:root[data-skin="keenon"] .brand-name{font-size:19px;font-weight:800;letter-spacing:-.022em;color:var(--ink)}
+/* 锁形：竖条 = B 的竖干。inline-block + baseline 让底边坐在基线上，
+   height .72em ≈ cap-height，跟随字号缩放；间距 8px 读作字间距而非贴边。 */
+:root[data-skin="keenon"] .brand-name::before{
+  content:"";display:inline-block;vertical-align:baseline;
+  width:5px;height:.72em;border-radius:999px;margin-inline-end:8px;
+  background:var(--k-grad);
+  box-shadow:0 3px 10px -2px rgba(17,87,157,.40);
+}
 :root[data-skin="keenon"] .brand-sub{font-size:12.5px;color:var(--ink-3);font-weight:500}
 
 /* ---------- 分段控件：2px 内距，与 .seg-thumb 的 2px inset 对齐 ---------- */
@@ -1918,6 +1925,7 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
 }
 @media screen and (max-width:900px){
   :root[data-skin="keenon"] .bar{padding:8px 12px;min-height:56px}
+  :root[data-skin="keenon"] .brand{gap:9px}
   :root[data-skin="keenon"] .cond{margin:10px 12px 0;padding:8px 6px;border-radius:14px}
   :root[data-skin="keenon"] .readout{padding:16px 18px 18px;border-radius:20px}
   :root[data-skin="keenon"] .readout-digits{letter-spacing:-.02em}
@@ -1947,7 +1955,14 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
   }
   :root[data-skin="keenon"] .bar::before,
   :root[data-skin="keenon"] .bar::after{display:none !important}
+  /* 数据来源面板默认展开（屏幕），打印只留标题行，避免把 A4 撑成多页 */
+  #srcPanel .dbody{display:none !important}
+  #srcPanel>summary{cursor:default}
   :root[data-skin="keenon"] .brand-name{font-size:13px}
+  :root[data-skin="keenon"] .brand-name::before{
+    background:#11579D !important;box-shadow:none;
+    print-color-adjust:exact;-webkit-print-color-adjust:exact;
+  }
   :root[data-skin="keenon"] .cond{
     margin:0;padding:0 0 5px;border:0;border-bottom:1px solid #999;border-radius:0;
     background:#fff;box-shadow:none;
@@ -2092,7 +2107,7 @@ html[dir="rtl"] .param-range::-webkit-slider-thumb{margin-left:0}
         <div class="chart-tip" id="chartTip"></div>
       </div>
     </div>
-    <details class="details enter" id="srcPanel" style="--d:220ms">
+    <details class="details enter" id="srcPanel" open style="--d:220ms">
       <summary id="srcSummary"></summary>
       <div class="dbody" id="srcBody"></div>
     </details>
