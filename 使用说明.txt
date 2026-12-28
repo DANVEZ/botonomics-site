@@ -1,62 +1,20 @@
-Botonomics · 机器人价值罗盘（V2）—— 使用说明
-==================================================
+KEENON 欧洲 KA 气象台（Europe KA Weather Desk）
+====================================================
 
-一、怎么打开
-------------
-双击 index.html，用浏览器打开即可。
-不需要安装、不需要联网、不需要服务器。整个网页就是一个文件。
+打开
+- 线上：https://danvez.github.io/botonomics-site/
+- 本地：D:\00-Documents\09_工具与自动化\oilui-demo\KEENON欧洲KA大屏.html
 
-如果双击后是记事本打开，右键 →「打开方式」→ 选 Chrome / Edge / Safari。
+数据口径
+- 机器层：es.robotkeenon.com OMS 接口（cookie 登录态），展示机器总量 / 在线 / 有坐标
+- KA 项目层：最新《欧洲KA项目整理》Excel 表（欧 A / 欧 B / 德瑞奥三区）
+- 页面里的“数据截至”= KA 表日期；机器抓取时间见 robots.meta.generated
 
-二、它是干什么的
-----------------
-给酒店 / 商场 / 医院 / 餐饮的后勤采购，以及 Keenon 销售与代理：
-选国家 → 选场景 → 自动出 TSWC 组合 → 当场算出钱（投入、省下的人工、回本月数、三年净收益）。
+更新（本地 + 线上一起）
+- 先把浏览器 Cookie-Editor 导出的 JSON 复制到剪贴板（登录 es.robotkeenon.com/webos/）
+- 双击：D:\00-Documents\09_工具与自动化\oilui-demo\robotlist-EU\更新欧洲KA气象台.bat
+- 等 3–5 分钟，看到 VERIFY OK 即成功；日志：~/.hermes/logs/ka-weather-refresh.log
 
-四类场景：
-  1. 清洁      C30 / C40 / C55
-  2. 酒店配送  W3
-  3. 餐饮配送  T8 / T9 / T10 / T11
-  4. 组合推荐  多机型自动搭配
-
-三、基本操作
-------------
-1) 顶部选国家 → 币种、汇率、行业人工成本、三档参照条自动带出。共 41 国，含中东 9 国
-   （阿联酋 / 沙特 / 卡塔尔 / 科威特 / 阿曼 / 巴林 / 以色列 / 约旦 / 埃及）。
-   ⚠ 这 9 国不在 Eurostat 统计范围内：页面只带币种与汇率，工资与最低工资留空，
-   选中后会提示「本页无该国工资数据」——请直接手填当地清洁工月薪，页面不会猜数。
-2) 左栏填参数，右栏立刻出结果：读数窗 → 官方基准复现 → 关键指标 → 每月钱去哪 → 累计净收益曲线 → 数据来源。
-3) 右上角可切换语言，共 15 种：中文 / 繁體中文 / English / Deutsch / Italiano / Français / Español /
-   Nederlands / Português-BR / 日本語 / 한국어 / Tiếng Việt / Русский / العربية（阿语整页 RTL）/ Türkçe。
-4) 右上角「打印 / 存 PDF」出 A4 一页版，可直接发给客户。
-
-四、几个小提示
---------------
-· 联网时页面会自动取实时汇率；断网或取数失败会自动用内置快照，照样能算。
-· 汇率只影响"展示换算"，不影响 ROI 计算本身（ROI 始终按基准币种算）。
-· 数字都可以手改。改过的币种会标「手动」，之后不会被自动刷新覆盖。
-· 币种除欧元/英镑/法郎/北欧与中东欧货币外，新增中东 8 种：AED 阿联酋迪拉姆 / SAR 沙特里亚尔 /
-   QAR 卡塔尔里亚尔 / KWD 科威特第纳尔 / OMR 阿曼里亚尔 / BHD 巴林第纳尔 / ILS 以色列谢克尔 / EGP 埃及镑。
-· 清洁场景新增「人工清洁器具（每人每月）」：拖把系统 / 榨水桶 / 抹布 / 推车分摊 / 清洁剂。
-   默认按欧盟基准 18 €/人·月 × 当地行业人工成本指数（0.4–1.4×）自动带出，可手改。
-· 组合场景里勾选痛点，会自动追加机型；窄道/老楼可把 T10 换成 T11（49cm 窄身）。
-
-五、链接参数（做演示或截图时好用）
-----------------------------------
-  index.html?lang=de          指定语言（zh / en / de / ar / tr 等，取 LANGS 里的代码）
-  index.html?country=FR       指定国家
-  index.html?mode=combo       直接进组合推荐
-  index.html?theme=dark       指定主题（light / dark / auto）
-  index.html?mode=combo&combo=hospital&rooms=300&area_m2=20000&floors=8&applied=1
-
-六、数据口径（重要）
---------------------
-· 人工成本：Eurostat lc_lci_lev（2025）+ 全经济中位数工资（SES 2022）
-· 最低工资：Eurostat earn_mw_cur（2026-S2）；英国取 gov.uk National Living Wage
-· 汇率：jsDelivr currency-api（ECB 口径）→ open.er-api.com → ECB 官方 XML → 内置快照
-· 部分国家（GB / TR 等）缺权威数据时，页面显示「[待补]」要求手填，不印假数；
-  带 ⚠ 的国家表示该行业数据异常已回退为工资估算 —— 对外报价前请自行核对。
-
-七、反馈
---------
-口径疑问 / 数据更新 → 找 Veniamin（邹文明）。
+备注
+- 页面为客户/项目数据，仅内部使用，请勿外传
+- 源码：D:\00-Documents\09_工具与自动化\ka-board（build_ka_board.py + template.html）
